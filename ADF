@@ -1,0 +1,51 @@
+1. login to azure cloud
+2. create resource group
+inside resource group, create all the service activities
+3. create ADF inside that resource group
+4. create storage account
+
+1. create a pipeline which can load backfilled data (Back Date Refresh) or incremental data.
+I have already loaded 1billion records to a target ADLS Gen2 system.
+Now , I am getting 10k records daily so it is not a good thing to run entire pipeline to copy all the 1 billion + 10k records again (full copy) so here I wil implement Incremental load to copy only the requried records.
+ 
+source: Azure SQL Database
+
+create schema and table in Azure sql database and insert records.
+
+create containers in data storage account
+create a directory 'monitor'
+within the monitor directory, I will create a json file which will hold the last timestamp that I loaded the data.
+for start ,  will save as '1900-01-01'
+in json file content: {'cdc_timestamp': '1900-01-01'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
