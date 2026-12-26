@@ -19,7 +19,12 @@ for start ,  will save as '1900-01-01'
 in json file content: {'cdc_timestamp': '1900-01-01'}
 
 
-
+"How do you handle reprocessing of the same file? or how do you ensure idempotency?"
+Answer:
+"I ensure idempotency in my ETL pipeline. First, I maintain an ingestion audit table to track successfully processed source files. 
+Before processing, I check whether the file has already been processed. At the Silver layer, I use business keys and change detection with Delta MERGE. 
+If the record already exists and there are no changes, I do nothing. If the record has changed, I expire the previous version and insert a new version for SCD Type 2. 
+This prevents duplicate records and maintains historical data."
 
 
 
